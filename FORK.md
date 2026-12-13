@@ -37,6 +37,9 @@ Under `profiles/gta5/`:
   `vodka.exe run <game> --execute --console series-s`.
 - `shaderheap2048/` — source + build of the shader-heap forcing tool
   (`shaderheap2048.rs`, build: `rustc --edition 2021 -O`).
+- `VodkaGTA5.exe` (+ `launcher.rs`) — double-click launcher: finds
+  `launch-main.cmd` next to itself (or in `profiles/gta5/`) and starts it
+  hidden. Still needs a Vodka install, its runtimes and your own game copy.
 - `mfg/MFGUnlocker.dll` — bundled Universal MFG-Unlocker v1.7.3 binary
   (by dashdogy / Michael Roble, MIT — see `mfg/LICENSE-MFGUnlocker.txt`;
   SHA-256 `AE31D1D40AD47C017E7A61C94B40EE828475EBC544BF4A84711C70B7FA46DB7C`,
