@@ -31,7 +31,8 @@ set "LARP_DLSS_PATH=%VODKA_DIR%\dlss"
 set "LARP_STREAMLINE_DIR=%VODKA_DIR%\streamline"
 set "LARP_FSR_PATH=%VODKA_DIR%\fsr"
 set "LARP_SHADER_REPLACE=%VODKA_DIR%\shader-replace"
-set "LARP_MFG_UNLOCKER=%VODKA_DIR%\mfg\MFGUnlocker.dll"
+rem MFG launcher: use the bundled MFGUnlocker.dll (v1.7.3, MIT) in this profile when present, else the install-dir copy.
+if exist "%BASE%mfg\MFGUnlocker.dll" (set "LARP_MFG_UNLOCKER=%BASE%mfg\MFGUnlocker.dll") else (set "LARP_MFG_UNLOCKER=%VODKA_DIR%\mfg\MFGUnlocker.dll")
 
 "%LARP_EXE%" run "%LARP_GAME_EXE%" --execute --console series-s >> "%BASE%run-vodka.log" 2>&1
 

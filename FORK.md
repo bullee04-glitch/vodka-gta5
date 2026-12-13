@@ -32,6 +32,12 @@ Under `profiles/gta5/`:
   `LARP_MNK_BINDINGS` at the profile's `bindings.ini`, mirror it to the
   Vodka install dir for the GUI launcher, pin raw mouse input, then run
   `vodka.exe run <game> --execute --console series-s`.
+- `mfg/MFGUnlocker.dll` — bundled Universal MFG-Unlocker v1.7.3 binary
+  (by dashdogy / Michael Roble, MIT — see `mfg/LICENSE-MFGUnlocker.txt`;
+  SHA-256 `AE31D1D40AD47C017E7A61C94B40EE828475EBC544BF4A84711C70B7FA46DB7C`,
+  the same pin Vodka's `scripts/get-runtimes.ps1` verifies). The launch
+  script prefers this bundled copy for `LARP_MFG_UNLOCKER`, falling back to
+  the install-dir copy (`%LOCALAPPDATA%\VODKA\mfg\`).
 
 ## Building
 
