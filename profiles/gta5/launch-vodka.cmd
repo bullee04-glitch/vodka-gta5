@@ -25,6 +25,16 @@ set "LARP_MNK=1"
 set "LARP_MNK_BINDINGS=%BASE%bindings.ini"
 set "LARP_MOUSE_RAW_THREAD=1"
 
+rem --- Force NVIDIA shader heap: Vodka nvprofile sets it (2048 MiB profile). Exit 0 = already set.
+rem     Exit 2 = needs administrator once: elevate automatically (one UAC prompt), then re-check. ---
+"%LARP_EXE%" nvprofile >> "%BASE%run-vodka.log" 2>&1
+if %ERRORLEVEL% equ 2 (
+    echo Shader heap not set yet - forcing it now via administrator prompt...
+    powershell -NoProfile -Command "Start-Process -FilePath $env:LARP_EXE -ArgumentList 'nvprofile' -Verb RunAs -Wait"
+    "%LARP_EXE%" nvprofile >> "%BASE%run-vodka.log" 2>&1
+)
+if %ERRORLEVEL% equ 1 echo WARNING: shader heap could not be forced - the game may exit 0x887A0005 after loading. Fix once as administrator: "%LARP_EXE%" nvprofile
+
 rem --- Display / runtimes (same folders the Vodka launcher uses) ---
 set "LARP_RESOLUTION=2560x1440"
 set "LARP_DLSS_PATH=%VODKA_DIR%\dlss"

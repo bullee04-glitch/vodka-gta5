@@ -30,7 +30,9 @@ Under `profiles/gta5/`:
     of both files.
 - `launch-vodka.cmd` / `launch-main.cmd` — main-build launchers: point
   `LARP_MNK_BINDINGS` at the profile's `bindings.ini`, mirror it to the
-  Vodka install dir for the GUI launcher, pin raw mouse input, then run
+  Vodka install dir for the GUI launcher, pin raw mouse input, force the
+  NVIDIA shader heap (`vodka.exe nvprofile`, elevating once via UAC if the
+  driver profile write needs administrator rights), then run
   `vodka.exe run <game> --execute --console series-s`.
 - `mfg/MFGUnlocker.dll` — bundled Universal MFG-Unlocker v1.7.3 binary
   (by dashdogy / Michael Roble, MIT — see `mfg/LICENSE-MFGUnlocker.txt`;
