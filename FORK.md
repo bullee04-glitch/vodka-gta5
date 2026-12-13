@@ -31,9 +31,12 @@ Under `profiles/gta5/`:
 - `launch-vodka.cmd` / `launch-main.cmd` — main-build launchers: point
   `LARP_MNK_BINDINGS` at the profile's `bindings.ini`, mirror it to the
   Vodka install dir for the GUI launcher, pin raw mouse input, force the
-  NVIDIA shader heap (`vodka.exe nvprofile`, elevating once via UAC if the
-  driver profile write needs administrator rights), then run
+  NVIDIA shader heap to 2048 MiB via the bundled `shaderheap2048` tool
+  (sets driver setting `0x001ABC0F` to `2048 << 20`, elevating once via UAC
+  if the profile write needs administrator rights), then run
   `vodka.exe run <game> --execute --console series-s`.
+- `shaderheap2048/` — source + build of the shader-heap forcing tool
+  (`shaderheap2048.rs`, build: `rustc --edition 2021 -O`).
 - `mfg/MFGUnlocker.dll` — bundled Universal MFG-Unlocker v1.7.3 binary
   (by dashdogy / Michael Roble, MIT — see `mfg/LICENSE-MFGUnlocker.txt`;
   SHA-256 `AE31D1D40AD47C017E7A61C94B40EE828475EBC544BF4A84711C70B7FA46DB7C`,

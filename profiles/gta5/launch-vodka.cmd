@@ -25,15 +25,25 @@ set "LARP_MNK=1"
 set "LARP_MNK_BINDINGS=%BASE%bindings.ini"
 set "LARP_MOUSE_RAW_THREAD=1"
 
-rem --- Force NVIDIA shader heap: Vodka nvprofile sets it (2048 MiB profile). Exit 0 = already set.
-rem     Exit 2 = needs administrator once: elevate automatically (one UAC prompt), then re-check. ---
+rem --- Force NVIDIA shader heap to 2048 MiB (setting 0x001ABC0F = 2048<<20) via bundled shaderheap2048 tool.
+rem     Exit 0 = already 2048. Exit 2 = needs administrator: elevate automatically (one UAC prompt), then re-check. ---
+set "HEAP_TOOL=%BASE%shaderheap2048\shaderheap2048.exe"
+if not exist "%HEAP_TOOL%" goto heap_fallback
+"%HEAP_TOOL%" "%LARP_EXE%" >> "%BASE%run-vodka.log" 2>&1
+if %ERRORLEVEL% neq 2 goto heap_done
+echo Shader heap not at 2048 MiB - forcing it now via administrator prompt...
+powershell -NoProfile -Command "Start-Process -FilePath $env:HEAP_TOOL -ArgumentList ('\"'+$env:LARP_EXE+'\"') -Verb RunAs -Wait"
+"%HEAP_TOOL%" "%LARP_EXE%" >> "%BASE%run-vodka.log" 2>&1
+goto heap_done
+:heap_fallback
 "%LARP_EXE%" nvprofile >> "%BASE%run-vodka.log" 2>&1
 if %ERRORLEVEL% equ 2 (
     echo Shader heap not set yet - forcing it now via administrator prompt...
     powershell -NoProfile -Command "Start-Process -FilePath $env:LARP_EXE -ArgumentList 'nvprofile' -Verb RunAs -Wait"
     "%LARP_EXE%" nvprofile >> "%BASE%run-vodka.log" 2>&1
 )
-if %ERRORLEVEL% equ 1 echo WARNING: shader heap could not be forced - the game may exit 0x887A0005 after loading. Fix once as administrator: "%LARP_EXE%" nvprofile
+:heap_done
+if %ERRORLEVEL% equ 1 echo WARNING: shader heap could not be forced to 2048 MiB - the game may exit 0x887A0005 after loading. Fix once as administrator: "%HEAP_TOOL%" "%LARP_EXE%"
 
 rem --- Display / runtimes (same folders the Vodka launcher uses) ---
 set "LARP_RESOLUTION=2560x1440"
